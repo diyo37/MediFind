@@ -1,0 +1,121 @@
+medicine_id,brand_name,generic_name,active_ingredient,strength,dosage_form,route,release_type,manufacturer
+1,Teamic 500mg,Mefenamic Acid 500mg Tablet,Mefenamic Acid,500mg,Tablet,Oral,Immediate Release,Bufa Aneka
+2,"Dexa 0,5 Harsen",Dexamethasone 0.5mg Tablet,Dexamethasone,0.5mg,Tablet,Oral,Immediate Release,Harsen
+3,Flazen 50,Diclofenac Sodium 50mg Tablet,Diclofenac Sodium,50mg,Tablet,Oral,Immediate Release,Zenith
+4,Amoxicillin 500mg HJ,Amoxicillin 500mg Tablet,Amoxicillin,500mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+5,Voltadex 50mg,Diclofenac Sodium 50mg Tablet,Diclofenac Sodium,50mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+6,Allopurinol 100mg Nova,Allopurinol 100mg Tablet,Allopurinol,100mg,Tablet,Oral,Immediate Release,Novapharin
+7,Bufamoxy 500,Amoxicillin 500mg Tablet,Amoxicillin,500mg,Tablet,Oral,Immediate Release,Bufa Aneka
+8,Carmeson 4mg,Methylprednisolone 4mg Tablet,Methylprednisolone,4mg,Tablet,Oral,Immediate Release,Sampharindo
+9,Alofar 100mg,Allopurinol 100mg Tablet,Allopurinol,100mg,Tablet,Oral,Immediate Release,Ifars
+10,Metformin 500mg HJ,Metformin 500mg Tablet,Metformin,500mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+11,Asam Mefenamat 500mg HJ,Mefenamic Acid 500mg Tablet,Mefenamic Acid,500mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+12,Renadinac,Diclofenac Sodium 50mg Tablet,Diclofenac Sodium,50mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+13,Bufadol 650 kaps,Paracetamol 650mg Capsule,Paracetamol,650mg,Capsule,Oral,Immediate Release,Bufa Aneka
+14,Cataflam 50mg,Diclofenac Potassium 50mg Tablet,Diclofenac Potassium,50mg,Tablet,Oral,Immediate Release,Novartis
+15,Simvastatin 10mg Dm,Simvastatin 10mg Tablet,Simvastatin,10mg,Tablet,Oral,Immediate Release,Dexa Medica
+16,"Dexa 0,75 Harsen",Dexamethasone 0.75mg Tablet,Dexamethasone,0.75mg,Tablet,Oral,Immediate Release,Harsen
+17,Amlodipine 10mg Novel,Amlodipine 10mg Tablet,Amlodipine,10mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+18,Amlodipine 5mg Novell,Amlodipine 5mg Tablet,Amlodipine,5mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+19,Omeprazole 20mg Novell,Omeprazole 20mg Capsule,Omeprazole,20mg,Capsule,Oral,Delayed Release,Generic / Unspecified
+20,Cetirizine 10mg Novel,Cetirizine 10mg Tablet,Cetirizine,10mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+21,Piroxicam 20mg Nova,Piroxicam 20mg Tablet,Piroxicam,20mg,Tablet,Oral,Immediate Release,Novapharin
+22,Alleron,Chlorpheniramine Maleate 4mg Tablet,Chlorpheniramine Maleate,4mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+23,Yusimox 500MG Kapl,Amoxicillin 500mg Tablet,Amoxicillin,500mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+24,Sanmol Syr,Paracetamol 120mg/5ml Syrup,Paracetamol,120mg/5ml,Syrup,Oral,Immediate Release,Generic / Unspecified
+25,Anastan F,Mefenamic Acid 500mg Tablet,Mefenamic Acid,500mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+26,Diclofenac Sodium 50mg Novell,Diclofenac Sodium 50mg Tablet,Diclofenac Sodium,50mg,Tablet,Oral,Immediate Release,Novell
+27,Ketoconazole 200mg Dm,Ketoconazole 200mg Tablet,Ketoconazole,200mg,Tablet,Oral,Immediate Release,Dexa Medica
+28,Glibenclamide 5mg If,Glibenclamide 5mg Tablet,Glibenclamide,5mg,Tablet,Oral,Immediate Release,Indofarma
+29,Ibuprofen 400mg Nova,Ibuprofen 400mg Tablet,Ibuprofen,400mg,Tablet,Oral,Immediate Release,Novapharin
+30,Mycoral Tab 200mg,Ketoconazole 200mg Tablet,Ketoconazole,200mg,Tablet,Oral,Immediate Release,Kalbe
+31,Methylprednisolone 4mg Novel,Methylprednisolone 4mg Tablet,Methylprednisolone,4mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+32,Ranitidin 150mg HJ,Ranitidine 150mg Tablet,Ranitidine,150mg,Tablet,Oral,Immediate Release,Hexpharm Jaya
+33,Paracetamol 500mg Mersi,Paracetamol 500mg Tablet,Paracetamol,500mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+34,Kalmethasone,Dexamethasone 0.5mg Tablet,Dexamethasone,0.5mg,Tablet,Oral,Immediate Release,Kalbe
+35,Miconazole Cream Kf,Miconazole 2% Cream,Miconazole,2%,Cream,Topical,Immediate Release,Generic / Unspecified
+36,Lerzin tab,Cetirizine 10mg Tablet,Cetirizine,10mg,Tablet,Oral,Immediate Release,Ifars
+37,Methylprednisolone 4mg invion,Methylprednisolone 4mg Tablet,Methylprednisolone,4mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+38,Dramamine 50mg,Dimenhydrinate 50mg Tablet,Dimenhydrinate,50mg,Tablet,Oral,Immediate Release,Taisho
+39,Simvastatin 10mg Novel,Simvastatin 10mg Tablet,Simvastatin,10mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+40,Ambroxol 30mg tab novell,Ambroxol 30mg Tablet,Ambroxol,30mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+41,Bufacardo 5mg,Amlodipine 5mg Tablet,Amlodipine,5mg,Tablet,Oral,Immediate Release,Bufa Aneka
+42,Lopamid,Loperamide 2mg Tablet,Loperamide,2mg,Tablet,Oral,Immediate Release,Harsen
+43,Cetirizine 10mg Dexa,Cetirizine 10mg Tablet,Cetirizine,10mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+44,Sanmol Tablet 4s,Paracetamol 500mg Tablet,Paracetamol,500mg,Tablet,Oral,Immediate Release,Sanbe F
+45,Zoralin Tab,Ketoconazole 200mg Tablet,Ketoconazole,200mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+46,Miracloven 50mg,Diclofenac Sodium 50mg Tablet,Diclofenac Sodium,50mg,Tablet,Oral,Immediate Release,Sampharindo
+47,Methylprednisolone 4mg Dm,Methylprednisolone 4mg Tablet,Methylprednisolone,4mg,Tablet,Oral,Immediate Release,Dexa Medica
+48,"Licodexon 0,5mg",Dexamethasone 0.5mg Tablet,Dexamethasone,0.5mg,Tablet,Oral,Immediate Release,Berlico
+49,Ventolin Inhaler,Salbutamol 100mcg Inhaler,Salbutamol,100mcg,Inhaler,Inhalation,Immediate Release,Generic / Unspecified
+50,Bufacardo 10mg,Amlodipine 10mg Tablet,Amlodipine,10mg,Tablet,Oral,Immediate Release,Bufa Aneka
+51,Simvastatin 20mg Berno,Simvastatin 20mg Tablet,Simvastatin,20mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+52,Omeprazole 20mg Nova,Omeprazole 20mg Capsule,Omeprazole,20mg,Capsule,Oral,Delayed Release,Novapharin
+53,Captopril 25mg Dm,Captopril 25mg Capsule,Captopril,25mg,Capsule,Oral,Immediate Release,Dexa Medica
+54,Allopurinol 300mg FM/Nova,Allopurinol 300mg Tablet,Allopurinol,300mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+55,Carmeson 8 mg,Methylprednisolone 8mg Tablet,Methylprednisolone,8mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+56,Pirocam 20,Piroxicam 20mg Tablet,Piroxicam,20mg,Tablet,Oral,Immediate Release,Dexa Medica
+57,Dulcolax 10s,Bisacodyl 5mg Tablet,Bisacodyl,5mg,Tablet,Oral,Delayed Release,Generic / Unspecified
+58,Zoralin Cream 10gr,Ketoconazole 10g Cream,Ketoconazole,10g,Cream,Oral,Immediate Release,Generic / Unspecified
+59,Methylprednisolone 8mg Novell,Methylprednisolone 8mg Tablet,Methylprednisolone,8mg,Tablet,Oral,Immediate Release,Novell
+60,Omeprazole 20mg Eta,Omeprazole 20mg Capsule,Omeprazole,20mg,Capsule,Oral,Delayed Release,Generic / Unspecified
+61,Hufagrip paracetamol tab,Paracetamol 500mg Tablet,Paracetamol,500mg,Tablet,Oral,Immediate Release,Gratia Husda Farma.PT
+62,Cefadroxil 500mg Invion,Cefadroxil 500mg Capsule,Cefadroxil,500mg,Capsule,Oral,Immediate Release,Generic / Unspecified
+63,Methylprednisolone 8mg Dm,Methylprednisolone 8mg Tablet,Methylprednisolone,8mg,Tablet,Oral,Immediate Release,Dexa Medica
+64,Salbutamol 4mg Yarindo,Salbutamol 4mg Tablet,Salbutamol,4mg,Tablet,Oral,Immediate Release,Yarindo
+65,Salbutamol 2mg Yarindo,Salbutamol 2mg Tablet,Salbutamol,2mg,Tablet,Oral,Immediate Release,Yarindo
+66,Methylprednisolone 8mg tb invion,Methylprednisolone 8mg Tablet,Methylprednisolone,8mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+67,Acyclovir Cream,Acyclovir 5% Cream,Acyclovir,5%,Cream,Topical,Immediate Release,Generic / Unspecified
+68,Atorvastatin 20mg DM,Atorvastatin 20mg Tablet,Atorvastatin,20mg,Tablet,Oral,Immediate Release,Dexa Medica
+69,Guaifenesin 100mg Trifa,Guaifenesin 100mg Tablet,Guaifenesin,100mg,Tablet,Oral,Immediate Release,Trifa
+70,Amlodipine 10mg Medicon,Amlodipine 10mg Tablet,Amlodipine,10mg,Tablet,Oral,Immediate Release,Medikon
+71,Bufamoxy Dry Syr 60ml,Amoxicillin 60ml Syrup,Amoxicillin,60ml,Syrup,Oral,Immediate Release,Bufa Aneka
+72,Glimepiride 2mg Dm,Glimepiride 2mg Tablet,Glimepiride,2mg,Tablet,Oral,Immediate Release,Dexa Medica
+73,Dulcolax 4s,Bisacodyl 5mg Tablet,Bisacodyl,5mg,Tablet,Oral,Delayed Release,Generic / Unspecified
+74,Ketoconazole 2% cr 15gr novell,Ketoconazole 15g Cream,Ketoconazole,15g,Cream,Oral,Immediate Release,Novell
+75,Piroxicam 10mg Nova,Piroxicam 10mg Tablet,Piroxicam,10mg,Tablet,Oral,Immediate Release,Novapharin
+76,Acyclovir 400mg Novel,Acyclovir 400mg Tablet,Acyclovir,400mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+77,Diclofenac Potassium 50mg Novell,Diclofenac Potassium 50mg Tablet,Diclofenac Potassium,50mg,Tablet,Oral,Immediate Release,Novell
+78,Spironolactone 25mg DM,Spironolactone 25mg Tablet,Spironolactone,25mg,Tablet,Oral,Immediate Release,Dexa Medica
+79,Amlodipine 5mg Medicon,Amlodipine 5mg Tablet,Amlodipine,5mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+80,Mycoral Zalf 5gr,Ketoconazole 5g Cream,Ketoconazole,5g,Cream,Oral,Immediate Release,Kalbe
+81,Alofar 300mg,Allopurinol 300mg Tablet,Allopurinol,300mg,Tablet,Oral,Immediate Release,Ifars
+82,Cefixime 100mg Novel,Cefixime 100mg Tablet,Cefixime,100mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+83,Glimepiride 4mg DM,Glimepiride 4mg Tablet,Glimepiride,4mg,Tablet,Oral,Immediate Release,Dexa Medica
+84,"Hydrocortison 2,5% 5gr Kalbe",Hydrocortisone 5g Cream,Hydrocortisone,5g,Cream,Topical,Immediate Release,Generic / Unspecified
+85,Amoxicillin 500mg Nova,Amoxicillin 500mg Tablet,Amoxicillin,500mg,Tablet,Oral,Immediate Release,Novapharin
+86,Candesartan 8mg DM,Candesartan 8mg Tablet,Candesartan,8mg,Tablet,Oral,Immediate Release,Dexa Medica
+87,Glibenclamide 5mg FM,Glibenclamide 5mg Tablet,Glibenclamide,5mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+88,Paracetamol 500mg Nova,Paracetamol 500mg Tablet,Paracetamol,500mg,Tablet,Oral,Immediate Release,Novapharin
+89,Diclofenac Sodium 50mg DM,Diclofenac Sodium 50mg Tablet,Diclofenac Sodium,50mg,Tablet,Oral,Immediate Release,Dexa Medica
+90,Methylprednisolone 16mg Dm,Methylprednisolone 16mg Tablet,Methylprednisolone,16mg,Tablet,Oral,Immediate Release,Dexa Medica
+91,Diclofenac Potassium50mg HJ,Diclofenac Potassium 50mg Tablet,Diclofenac Potassium,50mg,Tablet,Oral,Immediate Release,Hexpharm Jaya
+92,Fasidol Tab,Paracetamol 500mg Tablet,Paracetamol,500mg,Tablet,Oral,Immediate Release,Ifars
+93,Simvastatin 20mg Invion,Simvastatin 20mg Tablet,Simvastatin,20mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+94,Cetirizine 10mg HJ,Cetirizine 10mg Tablet,Cetirizine,10mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+95,Glimepiride 1mg Dm,Glimepiride 1mg Tablet,Glimepiride,1mg,Tablet,Oral,Immediate Release,Dexa Medica
+96,Amlodipine 10mg Dexa,Amlodipine 10mg Tablet,Amlodipine,10mg,Tablet,Oral,Immediate Release,Dexa Medica
+97,Lerzin Syr 60ml,Cetirizine 60ml Syrup,Cetirizine,60ml,Syrup,Oral,Immediate Release,Generic / Unspecified
+98,Hydrocortison 1% 5gr Kalbe,Hydrocortisone 5g Cream,Hydrocortisone,5g,Cream,Topical,Immediate Release,Generic / Unspecified
+99,Ciprofloxacin 500mg Nova,Ciprofloxacin 500mg Tablet,Ciprofloxacin,500mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+100,"Captopril 12,5mg Dm",Captopril 12.5mg Capsule,Captopril,12.5mg,Capsule,Oral,Immediate Release,Dexa Medica
+101,Atorvastatin 20mg novel,Atorvastatin 20mg Tablet,Atorvastatin,20mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+102,Captopril 50mg Dm,Captopril 50mg Capsule,Captopril,50mg,Capsule,Oral,Immediate Release,Dexa Medica
+103,Ciprofloxacin tb 500mg Invion,Ciprofloxacin 500mg Tablet,Ciprofloxacin,500mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+104,Paracetamol 500mg Loz DEF,Paracetamol 500mg Tablet,Paracetamol,500mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+105,Amlodipine 10mg HJ,Amlodipine 10mg Tablet,Amlodipine,10mg,Tablet,Oral,Immediate Release,Hexpharm Jaya
+106,Candesartan 16mg Dexa,Candesartan 16mg Tablet,Candesartan,16mg,Tablet,Oral,Immediate Release,Dexa Medica
+107,Allopurinol 100mg Triman,Allopurinol 100mg Tablet,Allopurinol,100mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+108,Amlodipine 5mg HJ,Amlodipine 5mg Tablet,Amlodipine,5mg,Tablet,Oral,Immediate Release,Hexpharm Jaya
+109,Salbutamol 4mg FM,Salbutamol 4mg Tablet,Salbutamol,4mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+110,Simvastatin 20mg Nova,Simvastatin 20mg Tablet,Simvastatin,20mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+111,Yusimox Syr 60ml,Amoxicillin 60ml Syrup,Amoxicillin,60ml,Syrup,Oral,Immediate Release,Generic / Unspecified
+112,Allopurinol 100mg Rama,Allopurinol 100mg Tablet,Allopurinol,100mg,Tablet,Oral,Immediate Release,Rama Emerald Multi Sukses
+113,Glimepiride 3mg Dm,Glimepiride 3mg Tablet,Glimepiride,3mg,Tablet,Oral,Immediate Release,Dexa Medica
+114,Salbutamol 4mg IFI,Salbutamol 4mg Tablet,Salbutamol,4mg,Tablet,Oral,Immediate Release,IFI
+115,Atorvastatin 10mg DM,Atorvastatin 10mg Tablet,Atorvastatin,10mg,Tablet,Oral,Immediate Release,Dexa Medica
+116,Cefixime 200mg novell,Cefixime 200mg Tablet,Cefixime,200mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+117,Salbutamol 2mg FM,Salbutamol 2mg Tablet,Salbutamol,2mg,Tablet,Oral,Immediate Release,First Medipharma.PT
+118,Amlodipine 10mg Berno,Amlodipine 10mg Tablet,Amlodipine,10mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+119,Allopurinol 300mg HJ&SLF,Allopurinol 300mg Tablet,Allopurinol,300mg,Tablet,Oral,Immediate Release,Generic / Unspecified
+120,Ambroxol tab 30mg Nova,Ambroxol 30mg Tablet,Ambroxol,30mg,Tablet,Oral,Immediate Release,Generic / Unspecified

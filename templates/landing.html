@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediFind — Smart Medicine Finder &amp; Availability Platform</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <style>
+    .landing-nav {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e5e9f0;
+    }
+
+    .landing-hero {
+      background: radial-gradient(circle at 85% 25%, rgba(13, 148, 136, 0.12), transparent 45%),
+                  radial-gradient(circle at 15% 80%, rgba(15, 118, 110, 0.08), transparent 40%),
+                  linear-gradient(135deg, #f0fdfa 0%, #ffffff 55%, #ecfeff 100%);
+      padding: 4.5rem 0 4rem;
+      border-bottom: 1px solid #e5e9f0;
+      overflow: hidden;
+    }
+
+    .hero-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ccfbf1;
+      color: #0f766e;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    /* Entrance Animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-12px) rotate(2deg);
+      }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(10px);
+      }
+    }
+
+    @keyframes pulseHalo {
+      0% {
+        transform: scale(0.92);
+        opacity: 0.55;
+      }
+      70% {
+        transform: scale(1.18);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.18);
+        opacity: 0;
+      }
+    }
+
+    @keyframes spinSlow {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .anim-up {
+      opacity: 0;
+      animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-delay-1 { animation-delay: 0.08s; }
+    .anim-delay-2 { animation-delay: 0.18s; }
+    .anim-delay-3 { animation-delay: 0.28s; }
+    .anim-delay-4 { animation-delay: 0.38s; }
+
+    /* Animated Pharmaceutical Stage */
+    .pharma-stage {
+      position: relative;
+      height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(13, 148, 136, 0.3);
+      animation: spinSlow 28s linear infinite;
+    }
+
+    .orbit-ring-inner {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 118, 110, 0.18);
+      animation: pulseHalo 3s ease-out infinite;
+    }
+
+    .center-med-emblem {
+      width: 150px;
+      height: 150px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 60%, #064e3b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 22px 45px rgba(15, 118, 110, 0.25);
+      animation: floatSlow 4.5s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .floating-tag {
+      position: absolute;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0f172a;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      z-index: 3;
+      white-space: nowrap;
+    }
+
+    .tag-1 { top: 28px; left: 20px; animation: floatSlow 5s ease-in-out infinite; }
+    .tag-2 { top: 44px; right: 12px; animation: floatReverse 4.2s ease-in-out infinite; }
+    .tag-3 { bottom: 48px; left: 12px; animation: floatReverse 4.8s ease-in-out infinite; }
+    .tag-4 { bottom: 24px; right: 24px; animation: floatSlow 5.4s ease-in-out infinite; }
+
+    .feature-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(15, 118, 110, 0.1) !important;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ccfbf1;
+      color: #0f766e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #0d9488;
+      color: #ffffff;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+    }
+  </style>
+</head>
+<body class="bg-white">
+  <!-- Landing Navbar -->
+  <nav class="navbar navbar-expand-lg landing-nav sticky-top">
+    <div class="container py-1">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('customer.index') }}">
+        <span class="brand-icon" style="width:34px;height:34px;font-size:1rem;">+</span>
+        <span class="fw-bold text-dark">MediFind</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="landingNav">
+        <ul class="navbar-nav mx-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link fw-medium" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#how-it-works">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#safety">Safety</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="{{ url_for('customer.search_page') }}">Medicine Finder</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          {% if session.get('user_id') %}
+            {% if session.get('role') == 'pharmacy' %}
+              <a href="{{ url_for('pharmacy.dashboard') }}" class="btn btn-dark rounded-pill px-4">Pharmacy Dashboard</a>
+            {% else %}
+              <a href="{{ url_for('customer.search_page') }}" class="btn btn-dark rounded-pill px-4">Open Finder</a>
+            {% endif %}
+          {% else %}
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline-dark rounded-pill px-4">Login</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-success rounded-pill px-4" style="background:#0f766e;border-color:#0f766e;">Register</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Animated Hero Section -->
+  <section class="landing-hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="hero-pill-badge mb-3 anim-up">
+            <span class="status-dot" style="background:#0d9488;"></span>
+            NLP-Assisted Pharmacy Availability System
+          </div>
+          <h1 class="display-5 fw-bold text-dark lh-sm mb-3 anim-up anim-delay-1">
+            Find Prescribed Medicines &amp; Verified Alternatives Fast
+          </h1>
+          <p class="lead text-muted mb-4 anim-up anim-delay-2">
+            Search across participating medical shops using brand names, generic names, partial text, or common spelling variations—with strict 5-attribute safety matching.
+          </p>
+
+          <form action="{{ url_for('customer.search_page') }}" method="get" class="input-group input-group-lg shadow-sm mb-4 anim-up anim-delay-3">
+            <input
+              type="text"
+              name="q"
+              class="form-control border-end-0"
+              placeholder="Try: amoxicilin 500, pcm 500 mg, Bufamoxy 500..."
+            >
+            <button type="submit" class="btn btn-dark px-4 fw-semibold">Search Stock</button>
+          </form>
+
+          <div class="d-flex flex-wrap gap-3 mb-4 anim-up anim-delay-3">
+            <a href="{{ url_for('auth.login') }}" class="btn btn-lg px-4 text-white fw-semibold" style="background:#0f766e;">
+              Sign In to Continue
+            </a>
+            <a href="{{ url_for('customer.search_page') }}" class="btn btn-lg btn-outline-secondary px-4">
+              Explore Finder
+            </a>
+          </div>
+
+          <div class="row g-3 pt-3 border-top anim-up anim-delay-4">
+            <div class="col-4">
+              <div class="h4 fw-bold mb-0 text-dark counter" data-target="{{ stats.total_medicines }}">0</div>
+              <div class="small text-muted">Curated Medicines</div>
+            </div>
+            <div class="col-4">
+              <div class="h4 fw-bold mb-0 text-dark counter" data-target="{{ stats.total_pharmacies }}">0</div>
+              <div class="small text-muted">Medical Shops</div>
+            </div>
+            <div class="col-4">
+              <div class="h4 fw-bold mb-0 text-dark">100%</div>
+              <div class="small text-muted">Top-3 Search Recall</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Pharmaceutical Graphic (No Box) -->
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="pharma-stage anim-up anim-delay-2">
+            <div class="orbit-ring"></div>
+            <div class="orbit-ring-inner"></div>
+
+            <div class="center-med-emblem">
+              <svg width="76" height="76" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="26" y="10" width="12" height="44" rx="4" fill="#ffffff"/>
+                <rect x="10" y="26" width="44" height="12" rx="4" fill="#ffffff"/>
+              </svg>
+            </div>
+
+            <div class="floating-tag tag-1">
+              <span class="text-success me-1">&#9679;</span> RapidFuzz NLP Match
+            </div>
+            <div class="floating-tag tag-2">
+              <span class="text-primary me-1">&#9679;</span> {{ stats.total_pharmacies }} Pharmacies Online
+            </div>
+            <div class="floating-tag tag-3">
+              <span class="text-warning me-1">&#9679;</span> 5-Attribute Safety Check
+            </div>
+            <div class="floating-tag tag-4">
+              <span class="text-info me-1">&#9679;</span> Real-Time Stock Status
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-5 bg-light">
+    <div class="container py-3">
+      <div class="text-center mb-5">
+        <span class="text-uppercase fw-bold small" style="color:#0f766e;">Platform Capabilities</span>
+        <h2 class="h2 fw-bold mt-1">Built for Patients &amp; Registered Pharmacies</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 border-0 shadow-sm p-4 rounded-4">
+            <div class="feature-icon">&#128269;</div>
+            <h3 class="h6 fw-bold">NLP Query Processing</h3>
+            <p class="small text-muted mb-0">Handles spelling errors, comma decimals (<code>0,5</code>), abbreviations (<code>pcm</code>), and partial drug names.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 border-0 shadow-sm p-4 rounded-4">
+            <div class="feature-icon">&#127973;</div>
+            <h3 class="h6 fw-bold">Multi-Shop Visibility</h3>
+            <p class="small text-muted mb-0">Compare stock quantities, unit prices, pharmacy addresses, and <code>last_updated</code> timestamps in one view.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 border-0 shadow-sm p-4 rounded-4">
+            <div class="feature-icon">&#128737;</div>
+            <h3 class="h6 fw-bold">5-Attribute Safety</h3>
+            <p class="small text-muted mb-0">Strictly separates exact brand matches from potential alternatives—never allowing automatic substitution.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card feature-card h-100 border-0 shadow-sm p-4 rounded-4">
+            <div class="feature-icon">&#9889;</div>
+            <h3 class="h6 fw-bold">Pharmacy Portal</h3>
+            <p class="small text-muted mb-0">Authorized medical shops log in to add catalogue products and update stock quantities and prices live.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="py-5 bg-white">
+    <div class="container py-3">
+      <div class="text-center mb-5">
+        <span class="text-uppercase fw-bold small" style="color:#0f766e;">Workflow</span>
+        <h2 class="h2 fw-bold mt-1">Three Simple Steps</h2>
+      </div>
+      <div class="row g-4 text-center">
+        <div class="col-md-4">
+          <div class="p-4 border rounded-4 h-100 feature-card">
+            <div class="step-num">1</div>
+            <h3 class="h6 fw-bold">Enter Medicine Query</h3>
+            <p class="small text-muted mb-0">Type a brand, generic, or informal spelling. MediFind normalizes text and extracts strength and dosage form.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 border rounded-4 h-100 feature-card">
+            <div class="step-num">2</div>
+            <h3 class="h6 fw-bold">Confirm Catalogue Match</h3>
+            <p class="small text-muted mb-0">Select your intended medicine from the RapidFuzz-ranked candidate list before checking shop stock.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 border rounded-4 h-100 feature-card">
+            <div class="step-num">3</div>
+            <h3 class="h6 fw-bold">View Stock &amp; Verify</h3>
+            <p class="small text-muted mb-0">Inspect exact brand availability or pharmacist-verified 5-attribute candidates across participating pharmacies.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safety & CTA -->
+  <section id="safety" class="py-5" style="background:#0f766e; color:#ffffff;">
+    <div class="container text-center py-3">
+      <h2 class="h3 fw-bold mb-2">Information-Support Tool — Safety First</h2>
+      <p class="opacity-75 mx-auto mb-4" style="max-width: 700px;">
+        MediFind is not a diagnostic, prescribing, or dispensing decision system. All potential matches require review by a qualified pharmacist or prescriber before dispensing.
+      </p>
+      <div class="d-flex justify-content-center gap-3">
+        <a href="{{ url_for('auth.login') }}" class="btn btn-light btn-lg fw-semibold px-4 text-dark">Sign In Now</a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-outline-light btn-lg px-4">Create Account</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 bg-dark text-light text-center small">
+    <div class="container opacity-75">
+      MEDIFIND: Smart Medicine Finder and Alternative Suggestion System &bull; Dept. of CSE (Data Science), JNNCE
+    </div>
+  </footer>
+
+  <!-- Startup Login Modal -->
+  <div class="modal fade" id="loginStartupModal" tabindex="-1" aria-labelledby="loginStartupModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header text-white border-0 py-3 px-4" style="background: linear-gradient(135deg, #0d9488, #064e3b);">
+          <div>
+            <h5 class="modal-title fw-bold mb-0" id="loginStartupModalLabel">Sign In to MediFind</h5>
+            <small class="opacity-75">Customer search or Registered Pharmacy portal</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form method="post" action="{{ url_for('auth.login') }}">
+            <div class="mb-3">
+              <label for="modalEmail" class="form-label small fw-semibold">Email Address</label>
+              <input type="email" class="form-control" id="modalEmail" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="mb-3">
+              <label for="modalPassword" class="form-label small fw-semibold">Password</label>
+              <input type="password" class="form-control" id="modalPassword" name="password" placeholder="Enter password" required>
+            </div>
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn text-white fw-semibold" style="background:#0f766e;">Sign In</button>
+            </div>
+          </form>
+
+          <div class="bg-light rounded-3 p-2.5 p-3 mb-3">
+            <div class="small fw-semibold text-muted mb-2">Quick Demo Fill:</div>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" id="modalFillCustomer">
+                Demo Customer
+              </button>
+              <button type="button" class="btn btn-outline-success btn-sm flex-fill" id="modalFillPharmacy">
+                Demo Pharmacy
+              </button>
+            </div>
+          </div>
+
+          <div class="text-center small text-muted">
+            New user? <a href="{{ url_for('auth.register') }}" class="fw-semibold text-decoration-none">Register here</a>
+            &bull; <a href="#" data-bs-dismiss="modal" class="text-decoration-none">Continue as Guest</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Smooth count-up animation for hero KPI numbers
+    document.querySelectorAll('.counter').forEach((el) => {
+      const target = parseInt(el.dataset.target || '0', 10);
+      if (!target) return;
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 30));
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          el.textContent = target;
+          clearInterval(timer);
+        } else {
+          el.textContent = current;
+        }
+      }, 25);
+    });
+
+    // Demo credential helpers for startup login modal
+    const modalEmail = document.getElementById('modalEmail');
+    const modalPassword = document.getElementById('modalPassword');
+    document.getElementById('modalFillCustomer').addEventListener('click', () => {
+      modalEmail.value = 'customer@medifind.local';
+      modalPassword.value = 'customer123';
+    });
+    document.getElementById('modalFillPharmacy').addEventListener('click', () => {
+      modalEmail.value = 'pharmacy1@medifind.local';
+      modalPassword.value = 'pharmacy123';
+    });
+  </script>
+  {% if not session.get('user_id') %}
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const modalEl = document.getElementById('loginStartupModal');
+        if (modalEl) {
+          new bootstrap.Modal(modalEl).show();
+        }
+      }, 450);
+    });
+  </script>
+  {% endif %}
+</body>
+</html>

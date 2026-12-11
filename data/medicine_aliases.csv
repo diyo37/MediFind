@@ -1,0 +1,230 @@
+medicine_id,alias_text,alias_type
+1,mefenamic acid,ingredient
+1,asam mefenamat,synonym
+1,teamic 500mg tab,form_variant
+2,dexamethasone,ingredient
+2,"dexa 0,5 harsen tab",form_variant
+3,diclofenac sodium,ingredient
+3,flazen 50 tab,form_variant
+4,amoxicillin,ingredient
+4,amox,abbreviation
+4,amoxicillin 500mg hj tab,form_variant
+5,diclofenac sodium,ingredient
+5,voltadex 50mg tab,form_variant
+6,allopurinol,ingredient
+6,allopurinol 100mg nova tab,form_variant
+7,amoxicillin,ingredient
+7,amox,abbreviation
+7,bufamoxy 500 tab,form_variant
+8,methylprednisolone,ingredient
+8,carmeson 4mg tab,form_variant
+9,allopurinol,ingredient
+9,alofar 100mg tab,form_variant
+10,metformin,ingredient
+10,metformin 500mg hj tab,form_variant
+11,mefenamic acid,ingredient
+11,asam mefenamat,synonym
+11,asam mefenamat 500mg hj tab,form_variant
+12,diclofenac sodium,ingredient
+12,renadinac tab,form_variant
+13,paracetamol,ingredient
+13,pcm,abbreviation
+14,diclofenac potassium,ingredient
+14,cataflam 50mg tab,form_variant
+15,simvastatin,ingredient
+15,simvastatin 10mg dm tab,form_variant
+16,dexamethasone,ingredient
+16,"dexa 0,75 harsen tab",form_variant
+17,amlodipine,ingredient
+17,amlodipine 10mg novel tab,form_variant
+18,amlodipine,ingredient
+18,amlodipine 5mg novell tab,form_variant
+19,omeprazole,ingredient
+20,cetirizine,ingredient
+20,cetirizine 10mg novel tab,form_variant
+21,piroxicam,ingredient
+21,piroxicam 20mg nova tab,form_variant
+22,chlorpheniramine maleate,ingredient
+22,alleron tab,form_variant
+23,amoxicillin,ingredient
+23,amox,abbreviation
+23,yusimox 500mg kapl tab,form_variant
+24,paracetamol,ingredient
+24,pcm,abbreviation
+25,mefenamic acid,ingredient
+25,asam mefenamat,synonym
+25,anastan f tab,form_variant
+26,diclofenac sodium,ingredient
+26,diclofenac sodium 50mg novell tab,form_variant
+27,ketoconazole,ingredient
+27,ketoconazole 200mg dm tab,form_variant
+28,glibenclamide,ingredient
+28,glibenclamide 5mg if tab,form_variant
+29,ibuprofen,ingredient
+29,ibuprofen 400mg nova tab,form_variant
+30,ketoconazole,ingredient
+31,methylprednisolone,ingredient
+31,methylprednisolone 4mg novel tab,form_variant
+32,ranitidine,ingredient
+32,ranitidin 150mg hj tab,form_variant
+33,paracetamol,ingredient
+33,pcm,abbreviation
+33,paracetamol 500mg mersi tab,form_variant
+34,dexamethasone,ingredient
+34,kalmethasone tab,form_variant
+35,miconazole,ingredient
+36,cetirizine,ingredient
+37,methylprednisolone,ingredient
+37,methylprednisolone 4mg invion tab,form_variant
+38,dimenhydrinate,ingredient
+38,dramamine 50mg tab,form_variant
+39,simvastatin,ingredient
+39,simvastatin 10mg novel tab,form_variant
+40,ambroxol,ingredient
+41,amlodipine,ingredient
+41,bufacardo 5mg tab,form_variant
+42,loperamide,ingredient
+42,lopamid tab,form_variant
+43,cetirizine,ingredient
+43,cetirizine 10mg dexa tab,form_variant
+44,paracetamol,ingredient
+44,pcm,abbreviation
+45,ketoconazole,ingredient
+46,diclofenac sodium,ingredient
+46,miracloven 50mg tab,form_variant
+47,methylprednisolone,ingredient
+47,methylprednisolone 4mg dm tab,form_variant
+48,dexamethasone,ingredient
+48,"licodexon 0,5mg tab",form_variant
+49,salbutamol,ingredient
+50,amlodipine,ingredient
+50,bufacardo 10mg tab,form_variant
+51,simvastatin,ingredient
+51,simvastatin 20mg berno tab,form_variant
+52,omeprazole,ingredient
+53,captopril,ingredient
+54,allopurinol,ingredient
+54,allopurinol 300mg fm/nova tab,form_variant
+55,methylprednisolone,ingredient
+55,carmeson 8 mg tab,form_variant
+56,piroxicam,ingredient
+56,pirocam 20 tab,form_variant
+57,bisacodyl,ingredient
+57,dulcolax 10s tab,form_variant
+58,ketoconazole,ingredient
+59,methylprednisolone,ingredient
+59,methylprednisolone 8mg novell tab,form_variant
+60,omeprazole,ingredient
+61,paracetamol,ingredient
+61,pcm,abbreviation
+62,cefadroxil,ingredient
+63,methylprednisolone,ingredient
+63,methylprednisolone 8mg dm tab,form_variant
+64,salbutamol,ingredient
+64,salbutamol 4mg yarindo tab,form_variant
+65,salbutamol,ingredient
+65,salbutamol 2mg yarindo tab,form_variant
+66,methylprednisolone,ingredient
+66,methylprednisolone 8mg tb invion tab,form_variant
+67,acyclovir,ingredient
+68,atorvastatin,ingredient
+68,atorvastatin 20mg dm tab,form_variant
+69,guaifenesin,ingredient
+69,guaifenesin 100mg trifa tab,form_variant
+70,amlodipine,ingredient
+70,amlodipine 10mg medicon tab,form_variant
+71,amoxicillin,ingredient
+71,amox,abbreviation
+72,glimepiride,ingredient
+72,glimepiride 2mg dm tab,form_variant
+73,bisacodyl,ingredient
+73,dulcolax 4s tab,form_variant
+74,ketoconazole,ingredient
+75,piroxicam,ingredient
+75,piroxicam 10mg nova tab,form_variant
+76,acyclovir,ingredient
+76,acyclovir 400mg novel tab,form_variant
+77,diclofenac potassium,ingredient
+77,diclofenac potassium 50mg novell tab,form_variant
+78,spironolactone,ingredient
+78,spironolactone 25mg dm tab,form_variant
+79,amlodipine,ingredient
+79,amlodipine 5mg medicon tab,form_variant
+80,ketoconazole,ingredient
+81,allopurinol,ingredient
+81,alofar 300mg tab,form_variant
+82,cefixime,ingredient
+82,cefixime 100mg novel tab,form_variant
+83,glimepiride,ingredient
+83,glimepiride 4mg dm tab,form_variant
+84,hydrocortisone,ingredient
+85,amoxicillin,ingredient
+85,amox,abbreviation
+85,amoxicillin 500mg nova tab,form_variant
+86,candesartan,ingredient
+86,candesartan 8mg dm tab,form_variant
+87,glibenclamide,ingredient
+87,glibenclamide 5mg fm tab,form_variant
+88,paracetamol,ingredient
+88,pcm,abbreviation
+88,paracetamol 500mg nova tab,form_variant
+89,diclofenac sodium,ingredient
+89,diclofenac sodium 50mg dm tab,form_variant
+90,methylprednisolone,ingredient
+90,methylprednisolone 16mg dm tab,form_variant
+91,diclofenac potassium,ingredient
+91,diclofenac potassium50mg hj tab,form_variant
+92,paracetamol,ingredient
+92,pcm,abbreviation
+93,simvastatin,ingredient
+93,simvastatin 20mg invion tab,form_variant
+94,cetirizine,ingredient
+94,cetirizine 10mg hj tab,form_variant
+95,glimepiride,ingredient
+95,glimepiride 1mg dm tab,form_variant
+96,amlodipine,ingredient
+96,amlodipine 10mg dexa tab,form_variant
+97,cetirizine,ingredient
+98,hydrocortisone,ingredient
+99,ciprofloxacin,ingredient
+99,ciprofloxacin 500mg nova tab,form_variant
+100,captopril,ingredient
+101,atorvastatin,ingredient
+101,atorvastatin 20mg novel tab,form_variant
+102,captopril,ingredient
+103,ciprofloxacin,ingredient
+103,ciprofloxacin tb 500mg invion tab,form_variant
+104,paracetamol,ingredient
+104,pcm,abbreviation
+104,paracetamol 500mg loz def tab,form_variant
+105,amlodipine,ingredient
+105,amlodipine 10mg hj tab,form_variant
+106,candesartan,ingredient
+106,candesartan 16mg dexa tab,form_variant
+107,allopurinol,ingredient
+107,allopurinol 100mg triman tab,form_variant
+108,amlodipine,ingredient
+108,amlodipine 5mg hj tab,form_variant
+109,salbutamol,ingredient
+109,salbutamol 4mg fm tab,form_variant
+110,simvastatin,ingredient
+110,simvastatin 20mg nova tab,form_variant
+111,amoxicillin,ingredient
+111,amox,abbreviation
+112,allopurinol,ingredient
+112,allopurinol 100mg rama tab,form_variant
+113,glimepiride,ingredient
+113,glimepiride 3mg dm tab,form_variant
+114,salbutamol,ingredient
+114,salbutamol 4mg ifi tab,form_variant
+115,atorvastatin,ingredient
+115,atorvastatin 10mg dm tab,form_variant
+116,cefixime,ingredient
+116,cefixime 200mg novell tab,form_variant
+117,salbutamol,ingredient
+117,salbutamol 2mg fm tab,form_variant
+118,amlodipine,ingredient
+118,amlodipine 10mg berno tab,form_variant
+119,allopurinol,ingredient
+119,allopurinol 300mg hj&slf tab,form_variant
+120,ambroxol,ingredient

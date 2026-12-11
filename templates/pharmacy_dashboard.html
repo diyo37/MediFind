@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}MediFind — Pharmacy Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h4 fw-bold mb-1">{{ pharmacy.shop_name }}</h1>
+    <div class="text-muted small">
+      License: {{ pharmacy.license_no }} | {{ pharmacy.address }}, {{ pharmacy.city }} | {{ pharmacy.phone }}
+    </div>
+  </div>
+  <span class="badge bg-success fs-6">Authorized Pharmacy Portal</span>
+</div>
+
+<div id="dashboardToast" class="alert d-none" role="alert"></div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-white">
+    <h2 class="h6 fw-bold mb-0">Add or Update Catalogue Medicine</h2>
+  </div>
+  <div class="card-body">
+    <form id="addInventoryForm" class="row g-3 align-items-end">
+      <div class="col-md-5">
+        <label for="addMedicineId" class="form-label">Catalogue Medicine</label>
+        <select id="addMedicineId" class="form-select" required>
+          <option value="">Select a medicine...</option>
+          {% for med in catalogue %}
+          <option value="{{ med.medicine_id }}">
+            {{ med.brand_name }} ({{ med.generic_name }})
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="addStockQty" class="form-label">Stock Qty</label>
+        <input type="number" id="addStockQty" class="form-control" min="0" value="10" required>
+      </div>
+      <div class="col-md-3">
+        <label for="addPrice" class="form-label">Unit Price</label>
+        <input type="number" id="addPrice" class="form-control" min="0" step="0.01" value="500" required>
+      </div>
+      <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-primary">Save Item</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h2 class="h6 fw-bold mb-0">Current Shop Inventory ({{ inventory|length }} items)</h2>
+    <input type="text" id="inventoryFilter" class="form-control form-control-sm w-auto" placeholder="Filter by brand or ingredient...">
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0" id="inventoryTable">
+        <thead class="table-light">
+          <tr>
+            <th>Brand Name</th>
+            <th>Generic / Active Ingredient</th>
+            <th>Status</th>
+            <th style="width: 120px;">Stock Qty</th>
+            <th style="width: 130px;">Price</th>
+            <th>Last Updated</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in inventory %}
+          <tr data-medicine-id="{{ item.medicine_id }}" data-search="{{ (item.brand_name ~ ' ' ~ item.active_ingredient ~ ' ' ~ item.generic_name)|lower }}">
+            <td class="fw-semibold">{{ item.brand_name }}</td>
+            <td class="small text-muted">{{ item.generic_name }}</td>
+            <td class="status-cell">
+              {% if item.is_available %}
+              <span class="badge bg-success">In Stock</span>
+              {% else %}
+              <span class="badge bg-danger">Out of Stock</span>
+              {% endif %}
+            </td>
+            <td>
+              <input type="number" class="form-control form-control-sm qty-input" min="0" value="{{ item.stock_qty }}">
+            </td>
+            <td>
+              <input type="number" class="form-control form-control-sm price-input" min="0" step="0.01" value="{{ '%.2f'|format(item.price) }}">
+            </td>
+            <td class="small text-muted updated-cell">{{ item.last_updated }}</td>
+            <td>
+              <button type="button" class="btn btn-outline-primary btn-sm save-row-btn">Update</button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

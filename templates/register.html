@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}MediFind — Register{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 fw-bold mb-3">Create MediFind Account</h1>
+        <form method="post" action="{{ url_for('auth.register') }}">
+          <div class="mb-3">
+            <label for="role" class="form-label">Account Role</label>
+            <select class="form-select" id="role" name="role">
+              <option value="customer">Customer</option>
+              <option value="pharmacy">Registered Medical Shop (Pharmacy)</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="full_name" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="full_name" name="full_name" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password (min 6 characters)</label>
+            <input type="password" class="form-control" id="password" name="password" minlength="6" required>
+          </div>
+
+          <div id="pharmacyFields" class="d-none border-top pt-3 mt-3">
+            <h2 class="h6 fw-bold mb-3">Medical Shop Details</h2>
+            <div class="mb-3">
+              <label for="shop_name" class="form-label">Pharmacy / Shop Name</label>
+              <input type="text" class="form-control" id="shop_name" name="shop_name">
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-md-6">
+                <label for="license_no" class="form-label">License Number</label>
+                <input type="text" class="form-control" id="license_no" name="license_no">
+              </div>
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Contact Phone</label>
+                <input type="text" class="form-control" id="phone" name="phone">
+              </div>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-md-8">
+                <label for="address" class="form-label">Shop Address</label>
+                <input type="text" class="form-control" id="address" name="address">
+              </div>
+              <div class="col-md-4">
+                <label for="city" class="form-label">City</label>
+                <input type="text" class="form-control" id="city" name="city">
+              </div>
+            </div>
+          </div>
+
+          <div class="d-grid mt-3">
+            <button type="submit" class="btn btn-primary">Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const roleSelect = document.getElementById('role');
+  const pharmacyFields = document.getElementById('pharmacyFields');
+  const requiredIds = ['shop_name', 'license_no', 'phone', 'address', 'city'];
+
+  roleSelect.addEventListener('change', () => {
+    const isPharmacy = roleSelect.value === 'pharmacy';
+    pharmacyFields.classList.toggle('d-none', !isPharmacy);
+    requiredIds.forEach((id) => {
+      document.getElementById(id).required = isPharmacy;
+    });
+  });
+</script>
+{% endblock %}

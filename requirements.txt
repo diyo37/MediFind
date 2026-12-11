@@ -1,0 +1,8 @@
+Flask>=3.0.0
+rapidfuzz>=3.6.0
+mysql-connector-python>=8.3.0
+python-dotenv>=1.0.1
+Werkzeug>=3.0.0
+pytest>=8.0.0
+# Optional NLP dependency (uncomment if using spaCy EntityRuler)
+# spacy>=3.7.0

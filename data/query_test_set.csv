@@ -1,0 +1,21 @@
+query_id,query_text,query_category,expected_medicine_id
+1,Amoxicillin 500mg HJ,exact_brand,4
+2,amoxicilin 500mg,typo,4
+3,Bufamoxy 500,exact_brand,7
+4,Alofar 100mg,exact_brand,9
+5,alofar,partial,9
+6,paracetmol 500,typo,33
+7,Cataflam 50mg,exact_brand,14
+8,cataflm 50,typo,14
+9,Metformin 500mg HJ,exact_brand,10
+10,metformn 500,typo,10
+11,Simvastatin 10mg Dm,exact_brand,15
+12,simvastin 10mg,typo,15
+13,Omeprazole 20mg Novell,exact_brand,19
+14,omeprazol 20,typo,19
+15,Cetirizine 10mg Novel,exact_brand,20
+16,cetirizin,typo,20
+17,Ibuprofen 400mg Nova,exact_brand,29
+18,ibuprofn 400,typo,29
+19,Voltadex 50mg,exact_brand,5
+20,Ventolin Inhaler,exact_brand,49

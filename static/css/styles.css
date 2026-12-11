@@ -1,0 +1,284 @@
+/* Modern Medical-Teal Dashboard Theme for MediFind (Phase 9/UI Redesign) */
+
+:root {
+  --mf-teal-900: #064e3b;
+  --mf-teal-800: #115e59;
+  --mf-teal-700: #0f766e;
+  --mf-teal-600: #0d9488;
+  --mf-teal-50: #f0fdfa;
+  --mf-bg: #f4f7f9;
+  --mf-border: #e5e9f0;
+  --mf-text: #1e293b;
+  --mf-muted: #64748b;
+}
+
+body {
+  background-color: var(--mf-bg);
+  color: var(--mf-text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* App Shell */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 256px;
+  background: #ffffff;
+  border-right: 1px solid var(--mf-border);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1rem;
+  flex-shrink: 0;
+}
+
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--mf-border);
+  margin-bottom: 1rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--mf-teal-600), var(--mf-teal-800));
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+}
+
+.sidebar-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--mf-muted);
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem 0.5rem;
+}
+
+.sidebar-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.6rem;
+  color: #475569;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.sidebar-link:hover {
+  background-color: var(--mf-teal-50);
+  color: var(--mf-teal-700);
+}
+
+.sidebar-link.active {
+  background: linear-gradient(90deg, var(--mf-teal-600), var(--mf-teal-800));
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+}
+
+.sidebar-promo {
+  margin-top: auto;
+  background: linear-gradient(135deg, #0f766e, #064e3b);
+  color: #ffffff;
+  border-radius: 0.85rem;
+  padding: 1rem;
+  font-size: 0.82rem;
+}
+
+/* Main Content Area */
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--mf-border);
+  padding: 0.85rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.topbar-search {
+  max-width: 340px;
+  width: 100%;
+  border-radius: 999px;
+  background-color: #f8fafc;
+  border: 1px solid var(--mf-border);
+  padding-left: 1rem;
+  font-size: 0.88rem;
+}
+
+.content-body {
+  padding: 1.5rem 1.75rem;
+  flex: 1;
+}
+
+/* Hero Banner */
+.hero-banner {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 55%, #064e3b 100%);
+  color: #ffffff;
+  border-radius: 1rem;
+  padding: 1.75rem 2rem;
+  position: relative;
+  overflow: hidden;
+  border: none;
+}
+
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: -30px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ecfdf5;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #4ade80;
+}
+
+.sample-chip {
+  cursor: pointer;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  transition: transform 0.12s ease;
+}
+
+.sample-chip:hover {
+  transform: translateY(-1px);
+}
+
+/* KPI Cards */
+.kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--mf-border);
+  border-radius: 0.85rem;
+  padding: 1rem 1.1rem;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.kpi-card.accent-teal { border-top: 3px solid #0d9488; }
+.kpi-card.accent-blue { border-top: 3px solid #2563eb; }
+.kpi-card.accent-emerald { border-top: 3px solid #10b981; }
+.kpi-card.accent-amber { border-top: 3px solid #f59e0b; }
+
+.kpi-label {
+  font-size: 0.78rem;
+  color: var(--mf-muted);
+  font-weight: 600;
+}
+
+.kpi-value {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.kpi-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+/* Cards & Potential Matches */
+.panel-card {
+  background: #ffffff;
+  border: 1px solid var(--mf-border);
+  border-radius: 0.9rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.candidate-card {
+  border: 1px solid var(--mf-border);
+  border-radius: 0.85rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.candidate-card:hover {
+  border-color: var(--mf-teal-600);
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.12);
+}
+
+.potential-match-panel {
+  border-left: 5px solid #f59e0b;
+  background-color: #fffbeb;
+  border-radius: 0.85rem;
+}
+
+.footer-disclaimer {
+  background: #ffffff;
+  border-top: 1px solid var(--mf-border);
+  font-size: 0.82rem;
+  color: var(--mf-muted);
+}
+
+@media (max-width: 991.98px) {
+  .app-shell {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--mf-border);
+  }
+  .sidebar-promo {
+    display: none;
+  }
+}
