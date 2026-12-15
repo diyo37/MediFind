@@ -28,14 +28,14 @@ def seed_all() -> None:
     inventory = _load_csv("simulated_inventory.csv")
 
     with db_cursor(dictionary=True, commit=True) as cur:
-        print("2. Seeding demo customer & pharmacy user accounts...")
+        print("2. Seeding customer & pharmacy user accounts...")
         cur.execute(
             """
             INSERT INTO users (full_name, email, password_hash, role)
             VALUES (%s, %s, %s, 'customer')
             ON DUPLICATE KEY UPDATE full_name = VALUES(full_name)
             """,
-            ("Demo Customer", "customer@medifind.local", generate_password_hash("customer123")),
+            ("Customer User", "customer@medifind.local", generate_password_hash("customer123")),
         )
 
         for ph in pharmacies:

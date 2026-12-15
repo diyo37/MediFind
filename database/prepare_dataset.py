@@ -348,7 +348,7 @@ def main(irpd_dir: Path) -> None:
         w.writerows(pharmacies)
 
     # Write simulated_inventory.csv
-    # Keep first few Patent brands out-of-stock across all shops so potential-match flow is demonstrable,
+    # Keep first few Patent brands out-of-stock across all shops so potential-match flow is verifiable,
     # while ensuring their Generik 5-attribute equivalents are stocked!
     rng = random.Random(42)
     out_of_stock_brands = {"bufamoxy 500", "alofar 100mg", "voltadex 50mg"}

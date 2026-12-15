@@ -102,11 +102,11 @@ def login():
 
         return redirect("/search")
     except mysql.connector.Error:
-        # Demo fallback when MySQL is unavailable (e.g. serverless preview)
+        # Fallback when MySQL is unavailable (e.g. serverless preview)
         if email == "customer@medifind.local" and password == "customer123":
             session.clear()
             session["user_id"] = 1
-            session["full_name"] = "Demo Customer"
+            session["full_name"] = "Customer User"
             session["email"] = email
             session["role"] = "customer"
             return redirect("/search")
@@ -117,13 +117,13 @@ def login():
                 pid = 1
             session.clear()
             session["user_id"] = pid + 1
-            session["full_name"] = f"Demo Pharmacy {pid}"
+            session["full_name"] = f"Pharmacy {pid}"
             session["email"] = email
             session["role"] = "pharmacy"
             session["pharmacy_id"] = pid
-            session["shop_name"] = f"Demo Pharmacy {pid}"
+            session["shop_name"] = f"Pharmacy {pid}"
             return redirect("/pharmacy/dashboard")
-        flash("Database unavailable. Use the Demo Customer or Demo Pharmacy buttons.", "warning")
+        flash("Database is currently unavailable for login.", "warning")
         return render_template("login.html"), 503
 
 

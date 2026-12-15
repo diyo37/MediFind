@@ -25,7 +25,7 @@ Web-based medicine availability and controlled potential-match discovery platfor
 
 ---
 
-## Demo Accounts (Seeded)
+## Seeded Accounts
 
 | Role | Email | Password |
 | :--- | :--- | :--- |

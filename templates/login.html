@@ -16,15 +16,11 @@
             </p>
           </div>
           <div class="bg-white bg-opacity-10 rounded-3 p-3 small">
-            <div class="fw-bold mb-2">One-Click Demo Fill:</div>
-            <div class="d-grid gap-2">
-              <button type="button" class="btn btn-light btn-sm fw-semibold text-dark" id="fillCustomerBtn">
-                Use Demo Customer
-              </button>
-              <button type="button" class="btn btn-outline-light btn-sm fw-semibold" id="fillPharmacyBtn">
-                Use Demo Pharmacy (Shop 1)
-              </button>
-            </div>
+            <div class="fw-bold mb-1">Need an Account?</div>
+            <div class="opacity-75 mb-2">Register as a customer or participating medical shop to get started.</div>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-sm fw-semibold text-dark w-100">
+              Create Account
+            </a>
           </div>
         </div>
 
@@ -56,17 +52,4 @@
     </div>
   </div>
 </div>
-{% endblock %}
-
-{% block scripts %}
-<script>
-  document.getElementById('fillCustomerBtn').addEventListener('click', () => {
-    document.getElementById('email').value = 'customer@medifind.local';
-    document.getElementById('password').value = 'customer123';
-  });
-  document.getElementById('fillPharmacyBtn').addEventListener('click', () => {
-    document.getElementById('email').value = 'pharmacy1@medifind.local';
-    document.getElementById('password').value = 'pharmacy123';
-  });
-</script>
 {% endblock %}

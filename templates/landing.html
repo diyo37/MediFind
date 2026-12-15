@@ -429,18 +429,6 @@
             </div>
           </form>
 
-          <div class="bg-light rounded-3 p-2.5 p-3 mb-3">
-            <div class="small fw-semibold text-muted mb-2">Quick Demo Fill:</div>
-            <div class="d-flex gap-2">
-              <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" id="modalFillCustomer">
-                Demo Customer
-              </button>
-              <button type="button" class="btn btn-outline-success btn-sm flex-fill" id="modalFillPharmacy">
-                Demo Pharmacy
-              </button>
-            </div>
-          </div>
-
           <div class="text-center small text-muted">
             New user? <a href="{{ url_for('auth.register') }}" class="fw-semibold text-decoration-none">Register here</a>
             &bull; <a href="#" data-bs-dismiss="modal" class="text-decoration-none">Continue as Guest</a>
@@ -467,18 +455,6 @@
           el.textContent = current;
         }
       }, 25);
-    });
-
-    // Demo credential helpers for startup login modal
-    const modalEmail = document.getElementById('modalEmail');
-    const modalPassword = document.getElementById('modalPassword');
-    document.getElementById('modalFillCustomer').addEventListener('click', () => {
-      modalEmail.value = 'customer@medifind.local';
-      modalPassword.value = 'customer123';
-    });
-    document.getElementById('modalFillPharmacy').addEventListener('click', () => {
-      modalEmail.value = 'pharmacy1@medifind.local';
-      modalPassword.value = 'pharmacy123';
     });
   </script>
   {% if not session.get('user_id') %}
