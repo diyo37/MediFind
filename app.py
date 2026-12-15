@@ -17,6 +17,10 @@ def create_app() -> Flask:
     app.register_blueprint(customer_bp)
     app.register_blueprint(pharmacy_bp)
 
+    @app.route("/health")
+    def health():
+        return {"status": "ok"}, 200
+
     return app
 
 

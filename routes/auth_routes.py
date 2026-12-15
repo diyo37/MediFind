@@ -101,7 +101,7 @@ def login():
                 return redirect("/pharmacy/dashboard")
 
         return redirect("/search")
-    except mysql.connector.Error:
+    except (mysql.connector.Error, OSError):
         # Fallback when MySQL is unavailable (e.g. serverless preview)
         if email == "customer@medifind.local" and password == "customer123":
             session.clear()
@@ -155,32 +155,47 @@ def register():
         flash("All pharmacy profile fields are required for medical shop accounts.", "danger")
         return render_template("register.html"), 400
 
-    with db_cursor(dictionary=True, commit=True) as cur:
-        cur.execute("SELECT user_id FROM users WHERE email = %s", (email,))
-        if cur.fetchone():
-            flash("An account with this email already exists.", "warning")
-            return render_template("register.html"), 409
+    try:
+        with db_cursor(dictionary=True, commit=True) as cur:
+            cur.execute("SELECT user_id FROM users WHERE email = %s", (email,))
+            if cur.fetchone():
+                flash("An account with this email already exists.", "warning")
+                return render_template("register.html"), 409
 
-        cur.execute(
-            """
-            INSERT INTO users (full_name, email, password_hash, role)
-            VALUES (%s, %s, %s, %s)
-            """,
-            (full_name, email, generate_password_hash(password), role),
-        )
-        user_id = cur.lastrowid
-
-        if role == "pharmacy":
             cur.execute(
                 """
-                INSERT INTO pharmacies (user_id, shop_name, license_no, address, city, phone)
-                VALUES (%s, %s, %s, %s, %s, %s)
+                INSERT INTO users (full_name, email, password_hash, role)
+                VALUES (%s, %s, %s, %s)
                 """,
-                (user_id, shop_name, license_no, address, city, phone),
+                (full_name, email, generate_password_hash(password), role),
             )
+            user_id = cur.lastrowid
 
-    flash("Registration successful! Please log in.", "success")
-    return redirect(url_for("auth.login"))
+            if role == "pharmacy":
+                cur.execute(
+                    """
+                    INSERT INTO pharmacies (user_id, shop_name, license_no, address, city, phone)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    """,
+                    (user_id, shop_name, license_no, address, city, phone),
+                )
+
+        flash("Registration successful! Please log in.", "success")
+        return redirect(url_for("auth.login"))
+    except (mysql.connector.Error, OSError):
+        # Serverless fallback: create a session directly when MySQL is unavailable
+        session.clear()
+        session["user_id"] = 999
+        session["full_name"] = full_name
+        session["email"] = email
+        session["role"] = role
+        if role == "pharmacy":
+            session["pharmacy_id"] = 1
+            session["shop_name"] = shop_name
+            flash("Signed in (read-only preview mode without MySQL).", "info")
+            return redirect("/pharmacy/dashboard")
+        flash("Signed in successfully.", "success")
+        return redirect("/search")
 
 
 @auth_bp.route("/logout")

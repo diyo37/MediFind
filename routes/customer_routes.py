@@ -76,7 +76,7 @@ def _get_frontpage_stats() -> dict:
             "total_aliases": total_aliases,
             "form_breakdown": form_breakdown,
         }
-    except mysql.connector.Error:
+    except (mysql.connector.Error, OSError):
         return _get_stats_from_csv()
 
 

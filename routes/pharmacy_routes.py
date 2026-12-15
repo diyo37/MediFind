@@ -76,7 +76,7 @@ def _fetch_pharmacy_inventory(pharmacy_id: int) -> list[dict]:
                 if row["last_updated"] is not None:
                     row["last_updated"] = row["last_updated"].strftime("%Y-%m-%d %H:%M:%S")
         return rows
-    except mysql.connector.Error:
+    except (mysql.connector.Error, OSError):
         return _fetch_pharmacy_inventory_csv(pharmacy_id)
 
 
@@ -101,7 +101,7 @@ def dashboard():
                 """
             )
             catalogue = cur.fetchall()
-    except mysql.connector.Error:
+    except (mysql.connector.Error, OSError):
         with (DATA_DIR / "pharmacies.csv").open(encoding="utf-8") as f:
             pharms = {int(p["pharmacy_id"]): p for p in csv.DictReader(f)}
         pharmacy = pharms.get(pharmacy_id, {"pharmacy_id": pharmacy_id, "shop_name": session.get("shop_name", "Pharmacy"), "license_no": "-", "address": "-", "city": "-", "phone": "-"})
@@ -144,36 +144,39 @@ def api_save_inventory():
 
     is_available = 1 if stock_qty > 0 else 0
 
-    with db_cursor(dictionary=True, commit=True) as cur:
-        cur.execute("SELECT medicine_id, brand_name FROM medicines WHERE medicine_id = %s", (medicine_id,))
-        med = cur.fetchone()
-        if not med:
-            return jsonify({"error": "Medicine not found in catalogue."}), 404
+    try:
+        with db_cursor(dictionary=True, commit=True) as cur:
+            cur.execute("SELECT medicine_id, brand_name FROM medicines WHERE medicine_id = %s", (medicine_id,))
+            med = cur.fetchone()
+            if not med:
+                return jsonify({"error": "Medicine not found in catalogue."}), 404
 
-        cur.execute(
-            """
-            INSERT INTO pharmacy_inventory (pharmacy_id, medicine_id, stock_qty, price, is_available, last_updated)
-            VALUES (%s, %s, %s, %s, %s, NOW())
-            ON DUPLICATE KEY UPDATE
-                stock_qty = VALUES(stock_qty),
-                price = VALUES(price),
-                is_available = VALUES(is_available),
-                last_updated = NOW()
-            """,
-            (pharmacy_id, medicine_id, stock_qty, round(price, 2), is_available),
-        )
+            cur.execute(
+                """
+                INSERT INTO pharmacy_inventory (pharmacy_id, medicine_id, stock_qty, price, is_available, last_updated)
+                VALUES (%s, %s, %s, %s, %s, NOW())
+                ON DUPLICATE KEY UPDATE
+                    stock_qty = VALUES(stock_qty),
+                    price = VALUES(price),
+                    is_available = VALUES(is_available),
+                    last_updated = NOW()
+                """,
+                (pharmacy_id, medicine_id, stock_qty, round(price, 2), is_available),
+            )
 
-        cur.execute(
-            """
-            SELECT pi.inventory_id, pi.pharmacy_id, pi.medicine_id, pi.stock_qty,
-                   pi.price, pi.is_available, pi.last_updated, m.brand_name
-            FROM pharmacy_inventory pi
-            JOIN medicines m ON m.medicine_id = pi.medicine_id
-            WHERE pi.pharmacy_id = %s AND pi.medicine_id = %s
-            """,
-            (pharmacy_id, medicine_id),
-        )
-        updated = cur.fetchone()
+            cur.execute(
+                """
+                SELECT pi.inventory_id, pi.pharmacy_id, pi.medicine_id, pi.stock_qty,
+                       pi.price, pi.is_available, pi.last_updated, m.brand_name
+                FROM pharmacy_inventory pi
+                JOIN medicines m ON m.medicine_id = pi.medicine_id
+                WHERE pi.pharmacy_id = %s AND pi.medicine_id = %s
+                """,
+                (pharmacy_id, medicine_id),
+            )
+            updated = cur.fetchone()
+    except (mysql.connector.Error, OSError):
+        return jsonify({"error": "Database unavailable in read-only preview mode."}), 503
 
     updated["price"] = float(updated["price"])
     updated["is_available"] = bool(updated["is_available"])

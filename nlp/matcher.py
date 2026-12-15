@@ -49,7 +49,7 @@ def load_catalogue_from_db() -> tuple[list[dict[str, Any]], dict[int, list[str]]
                 alias_map[int(row["medicine_id"])].append(row["alias_text"])
 
         return medicines, dict(alias_map)
-    except mysql.connector.Error:
+    except (mysql.connector.Error, OSError):
         medicines = _load_csv_rows("medicines_catalogue.csv")
         for m in medicines:
             m["medicine_id"] = int(m["medicine_id"])
@@ -330,7 +330,7 @@ def find_medicine_availability(
             "potential_matches": potential_matches,
             "verification_notice": VERIFICATION_NOTICE,
         }
-    except mysql.connector.Error:
+    except (mysql.connector.Error, OSError):
         return _find_availability_from_csv(
             medicine_id,
             always_include_potential=always_include_potential,
