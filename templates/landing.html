@@ -192,6 +192,14 @@
       justify-content: center;
       margin-bottom: 0.75rem;
     }
+    @media (max-width: 767.98px) {
+      .landing-hero {
+        padding: 2.5rem 0 2.5rem;
+      }
+      .landing-hero .display-5 {
+        font-size: 1.95rem;
+      }
+    }
   </style>
 </head>
 <body class="bg-white">
@@ -254,7 +262,7 @@
             <button type="submit" class="btn btn-dark px-4 fw-semibold">Search Stock</button>
           </form>
 
-          <div class="d-flex flex-wrap gap-3 mb-4 anim-up anim-delay-3">
+          <div class="d-flex flex-column flex-sm-row gap-2 gap-sm-3 mb-4 anim-up anim-delay-3">
             <a href="{{ url_for('auth.login') }}" class="btn btn-lg px-4 text-white fw-semibold" style="background:#0f766e;">
               Sign In to Continue
             </a>

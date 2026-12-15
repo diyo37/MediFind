@@ -49,7 +49,7 @@
 <div class="card shadow-sm">
   <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
     <h2 class="h6 fw-bold mb-0">Current Shop Inventory ({{ inventory|length }} items)</h2>
-    <input type="text" id="inventoryFilter" class="form-control form-control-sm w-auto" placeholder="Filter by brand or ingredient...">
+    <input type="text" id="inventoryFilter" class="form-control form-control-sm w-100 w-md-auto" style="max-width: 280px;" placeholder="Filter by brand or ingredient...">
   </div>
   <div class="card-body p-0">
     <div class="table-responsive">
@@ -78,10 +78,10 @@
               {% endif %}
             </td>
             <td>
-              <input type="number" class="form-control form-control-sm qty-input" min="0" value="{{ item.stock_qty }}">
+              <input type="number" class="form-control form-control-sm qty-input" style="min-width: 82px;" min="0" value="{{ item.stock_qty }}">
             </td>
             <td>
-              <input type="number" class="form-control form-control-sm price-input" min="0" step="0.01" value="{{ '%.2f'|format(item.price) }}">
+              <input type="number" class="form-control form-control-sm price-input" style="min-width: 96px;" min="0" step="0.01" value="{{ '%.2f'|format(item.price) }}">
             </td>
             <td class="small text-muted updated-cell">{{ item.last_updated }}</td>
             <td>
