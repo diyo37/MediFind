@@ -417,6 +417,13 @@
         <div class="modal-body p-4">
           <form method="post" action="{{ url_for('auth.login') }}">
             <div class="mb-3">
+              <label for="modalRole" class="form-label small fw-semibold">Sign In As</label>
+              <select class="form-select" id="modalRole" name="role">
+                <option value="customer">Customer</option>
+                <option value="pharmacy">Medical Shop Owner (Pharmacy)</option>
+              </select>
+            </div>
+            <div class="mb-3">
               <label for="modalEmail" class="form-label small fw-semibold">Email Address</label>
               <input type="email" class="form-control" id="modalEmail" name="email" placeholder="you@example.com" required>
             </div>

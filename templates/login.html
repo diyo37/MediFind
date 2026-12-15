@@ -29,6 +29,13 @@
           <p class="small text-muted mb-4">Enter your registered email and password</p>
           <form method="post" action="{{ url_for('auth.login') }}">
             <div class="mb-3">
+              <label for="role" class="form-label fw-medium">Sign In As</label>
+              <select class="form-select" id="role" name="role">
+                <option value="customer">Customer</option>
+                <option value="pharmacy">Medical Shop Owner (Pharmacy)</option>
+              </select>
+            </div>
+            <div class="mb-3">
               <label for="email" class="form-label fw-medium">Email Address</label>
               <input type="email" class="form-control form-control-lg" id="email" name="email" required>
             </div>

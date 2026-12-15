@@ -103,18 +103,16 @@ def login():
         return redirect("/search")
     except (mysql.connector.Error, OSError):
         # Fallback when MySQL is unavailable (e.g. serverless preview)
-        if email == "customer@medifind.local" and password == "customer123":
-            session.clear()
-            session["user_id"] = 1
-            session["full_name"] = "Customer User"
-            session["email"] = email
-            session["role"] = "customer"
-            return redirect("/search")
-        if email.startswith("pharmacy") and email.endswith("@medifind.local") and password == "pharmacy123":
-            try:
-                pid = int(email.removeprefix("pharmacy").removesuffix("@medifind.local"))
-            except ValueError:
-                pid = 1
+        requested_role = (request.form.get("role") or "").strip().lower()
+        is_pharmacy_email = email.startswith(("pharmacy", "owner", "shop", "medical"))
+
+        if requested_role == "pharmacy" or is_pharmacy_email:
+            pid = 1
+            if email.startswith("pharmacy") and email.endswith("@medifind.local"):
+                try:
+                    pid = int(email.removeprefix("pharmacy").removesuffix("@medifind.local"))
+                except ValueError:
+                    pid = 1
             session.clear()
             session["user_id"] = pid + 1
             session["full_name"] = f"Pharmacy {pid}"
@@ -123,6 +121,7 @@ def login():
             session["pharmacy_id"] = pid
             session["shop_name"] = f"Pharmacy {pid}"
             return redirect("/pharmacy/dashboard")
+
         session.clear()
         session["user_id"] = 100
         session["full_name"] = email.split("@")[0].replace(".", " ").title()
