@@ -22,6 +22,7 @@ def get_connection(use_database: bool = True) -> MySQLConnection:
         "user": Config.DB_USER,
         "password": Config.DB_PASSWORD,
         "charset": "utf8mb4",
+        "connection_timeout": 3,
     }
     if use_database:
         params["database"] = Config.DB_NAME

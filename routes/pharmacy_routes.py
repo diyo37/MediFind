@@ -2,37 +2,82 @@
 
 from __future__ import annotations
 
+import csv
+from pathlib import Path
+
+import mysql.connector
 from flask import Blueprint, jsonify, render_template, request, session
 
 from database.db import db_cursor
 from routes.auth_routes import pharmacy_required
 
 pharmacy_bp = Blueprint("pharmacy", __name__)
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+
+def _fetch_pharmacy_inventory_csv(pharmacy_id: int) -> list[dict]:
+    """CSV fallback for reading pharmacy inventory when MySQL is unavailable."""
+    with (DATA_DIR / "medicines_catalogue.csv").open(encoding="utf-8") as f:
+        meds = {int(m["medicine_id"]): m for m in csv.DictReader(f)}
+    with (DATA_DIR / "simulated_inventory.csv").open(encoding="utf-8") as f:
+        inv = list(csv.DictReader(f))
+
+    rows = []
+    for idx, r in enumerate(inv, start=1):
+        if int(r["pharmacy_id"]) != pharmacy_id:
+            continue
+        mid = int(r["medicine_id"])
+        m = meds.get(mid)
+        if not m:
+            continue
+        qty = int(r["stock_qty"])
+        rows.append(
+            {
+                "inventory_id": idx,
+                "medicine_id": mid,
+                "stock_qty": qty,
+                "price": float(r["price"]),
+                "is_available": qty > 0,
+                "last_updated": r["last_updated"],
+                "brand_name": m["brand_name"],
+                "generic_name": m["generic_name"],
+                "active_ingredient": m["active_ingredient"],
+                "strength": m["strength"],
+                "dosage_form": m["dosage_form"],
+                "route": m["route"],
+                "release_type": m["release_type"],
+            }
+        )
+    rows.sort(key=lambda x: x["brand_name"])
+    return rows
 
 
 def _fetch_pharmacy_inventory(pharmacy_id: int) -> list[dict]:
     """Return all inventory rows for a given pharmacy joined with medicine details."""
-    with db_cursor(dictionary=True) as cur:
-        cur.execute(
-            """
-            SELECT pi.inventory_id, pi.medicine_id, pi.stock_qty, pi.price,
-                   pi.is_available, pi.last_updated,
-                   m.brand_name, m.generic_name, m.active_ingredient,
-                   m.strength, m.dosage_form, m.route, m.release_type
-            FROM pharmacy_inventory pi
-            JOIN medicines m ON m.medicine_id = pi.medicine_id
-            WHERE pi.pharmacy_id = %s
-            ORDER BY m.brand_name ASC
-            """,
-            (pharmacy_id,),
-        )
-        rows = cur.fetchall()
-        for row in rows:
-            row["price"] = float(row["price"])
-            row["is_available"] = bool(row["is_available"])
-            if row["last_updated"] is not None:
-                row["last_updated"] = row["last_updated"].strftime("%Y-%m-%d %H:%M:%S")
-    return rows
+    try:
+        with db_cursor(dictionary=True) as cur:
+            cur.execute(
+                """
+                SELECT pi.inventory_id, pi.medicine_id, pi.stock_qty, pi.price,
+                       pi.is_available, pi.last_updated,
+                       m.brand_name, m.generic_name, m.active_ingredient,
+                       m.strength, m.dosage_form, m.route, m.release_type
+                FROM pharmacy_inventory pi
+                JOIN medicines m ON m.medicine_id = pi.medicine_id
+                WHERE pi.pharmacy_id = %s
+                ORDER BY m.brand_name ASC
+                """,
+                (pharmacy_id,),
+            )
+            rows = cur.fetchall()
+            for row in rows:
+                row["price"] = float(row["price"])
+                row["is_available"] = bool(row["is_available"])
+                if row["last_updated"] is not None:
+                    row["last_updated"] = row["last_updated"].strftime("%Y-%m-%d %H:%M:%S")
+        return rows
+    except mysql.connector.Error:
+        return _fetch_pharmacy_inventory_csv(pharmacy_id)
 
 
 @pharmacy_bp.route("/pharmacy/dashboard")
@@ -40,21 +85,28 @@ def _fetch_pharmacy_inventory(pharmacy_id: int) -> list[dict]:
 def dashboard():
     """Render the authorized pharmacy inventory management dashboard."""
     pharmacy_id = int(session["pharmacy_id"])
-    with db_cursor(dictionary=True) as cur:
-        cur.execute(
-            "SELECT pharmacy_id, shop_name, license_no, address, city, phone FROM pharmacies WHERE pharmacy_id = %s",
-            (pharmacy_id,),
-        )
-        pharmacy = cur.fetchone()
+    try:
+        with db_cursor(dictionary=True) as cur:
+            cur.execute(
+                "SELECT pharmacy_id, shop_name, license_no, address, city, phone FROM pharmacies WHERE pharmacy_id = %s",
+                (pharmacy_id,),
+            )
+            pharmacy = cur.fetchone()
 
-        cur.execute(
-            """
-            SELECT medicine_id, brand_name, generic_name, strength, dosage_form
-            FROM medicines
-            ORDER BY brand_name ASC
-            """
-        )
-        catalogue = cur.fetchall()
+            cur.execute(
+                """
+                SELECT medicine_id, brand_name, generic_name, strength, dosage_form
+                FROM medicines
+                ORDER BY brand_name ASC
+                """
+            )
+            catalogue = cur.fetchall()
+    except mysql.connector.Error:
+        with (DATA_DIR / "pharmacies.csv").open(encoding="utf-8") as f:
+            pharms = {int(p["pharmacy_id"]): p for p in csv.DictReader(f)}
+        pharmacy = pharms.get(pharmacy_id, {"pharmacy_id": pharmacy_id, "shop_name": session.get("shop_name", "Pharmacy"), "license_no": "-", "address": "-", "city": "-", "phone": "-"})
+        with (DATA_DIR / "medicines_catalogue.csv").open(encoding="utf-8") as f:
+            catalogue = sorted(csv.DictReader(f), key=lambda m: m["brand_name"])
 
     inventory = _fetch_pharmacy_inventory(pharmacy_id)
     return render_template(

@@ -5,6 +5,7 @@ from __future__ import annotations
 from functools import wraps
 from typing import Callable
 
+import mysql.connector
 from flask import (
     Blueprint,
     flash,
@@ -70,35 +71,60 @@ def login():
         flash("Email and password are required.", "danger")
         return render_template("login.html"), 400
 
-    with db_cursor(dictionary=True) as cur:
-        cur.execute(
-            "SELECT user_id, full_name, email, password_hash, role FROM users WHERE email = %s",
-            (email,),
-        )
-        user = cur.fetchone()
-
-        if not user or not check_password_hash(user["password_hash"], password):
-            flash("Invalid email or password.", "danger")
-            return render_template("login.html"), 401
-
-        session.clear()
-        session["user_id"] = user["user_id"]
-        session["full_name"] = user["full_name"]
-        session["email"] = user["email"]
-        session["role"] = user["role"]
-
-        if user["role"] == "pharmacy":
+    try:
+        with db_cursor(dictionary=True) as cur:
             cur.execute(
-                "SELECT pharmacy_id, shop_name FROM pharmacies WHERE user_id = %s",
-                (user["user_id"],),
+                "SELECT user_id, full_name, email, password_hash, role FROM users WHERE email = %s",
+                (email,),
             )
-            pharmacy = cur.fetchone()
-            if pharmacy:
-                session["pharmacy_id"] = pharmacy["pharmacy_id"]
-                session["shop_name"] = pharmacy["shop_name"]
-            return redirect("/pharmacy/dashboard")
+            user = cur.fetchone()
 
-    return redirect("/search")
+            if not user or not check_password_hash(user["password_hash"], password):
+                flash("Invalid email or password.", "danger")
+                return render_template("login.html"), 401
+
+            session.clear()
+            session["user_id"] = user["user_id"]
+            session["full_name"] = user["full_name"]
+            session["email"] = user["email"]
+            session["role"] = user["role"]
+
+            if user["role"] == "pharmacy":
+                cur.execute(
+                    "SELECT pharmacy_id, shop_name FROM pharmacies WHERE user_id = %s",
+                    (user["user_id"],),
+                )
+                pharmacy = cur.fetchone()
+                if pharmacy:
+                    session["pharmacy_id"] = pharmacy["pharmacy_id"]
+                    session["shop_name"] = pharmacy["shop_name"]
+                return redirect("/pharmacy/dashboard")
+
+        return redirect("/search")
+    except mysql.connector.Error:
+        # Demo fallback when MySQL is unavailable (e.g. serverless preview)
+        if email == "customer@medifind.local" and password == "customer123":
+            session.clear()
+            session["user_id"] = 1
+            session["full_name"] = "Demo Customer"
+            session["email"] = email
+            session["role"] = "customer"
+            return redirect("/search")
+        if email.startswith("pharmacy") and email.endswith("@medifind.local") and password == "pharmacy123":
+            try:
+                pid = int(email.removeprefix("pharmacy").removesuffix("@medifind.local"))
+            except ValueError:
+                pid = 1
+            session.clear()
+            session["user_id"] = pid + 1
+            session["full_name"] = f"Demo Pharmacy {pid}"
+            session["email"] = email
+            session["role"] = "pharmacy"
+            session["pharmacy_id"] = pid
+            session["shop_name"] = f"Demo Pharmacy {pid}"
+            return redirect("/pharmacy/dashboard")
+        flash("Database unavailable. Use the Demo Customer or Demo Pharmacy buttons.", "warning")
+        return render_template("login.html"), 503
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])

@@ -2,46 +2,82 @@
 
 from __future__ import annotations
 
+import csv
+from collections import Counter
+from pathlib import Path
+
+import mysql.connector
 from flask import Blueprint, jsonify, render_template, request
 
 from database.db import db_cursor
 from nlp.matcher import find_medicine_availability, search_catalogue
 
 customer_bp = Blueprint("customer", __name__)
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+
+def _get_stats_from_csv() -> dict:
+    """Fallback stats computed from curated CSVs when MySQL is unavailable."""
+    with (DATA_DIR / "medicines_catalogue.csv").open(encoding="utf-8") as f:
+        meds = list(csv.DictReader(f))
+    with (DATA_DIR / "pharmacies.csv").open(encoding="utf-8") as f:
+        pharms = list(csv.DictReader(f))
+    with (DATA_DIR / "simulated_inventory.csv").open(encoding="utf-8") as f:
+        inv = list(csv.DictReader(f))
+    with (DATA_DIR / "medicine_aliases.csv").open(encoding="utf-8") as f:
+        aliases = list(csv.DictReader(f))
+
+    form_counts = Counter(m["dosage_form"] for m in meds)
+    form_breakdown = [
+        {"dosage_form": form, "cnt": cnt}
+        for form, cnt in form_counts.most_common()
+    ]
+    in_stock = sum(1 for r in inv if int(r["stock_qty"]) > 0)
+
+    return {
+        "total_medicines": len(meds),
+        "total_pharmacies": len(pharms),
+        "in_stock_records": in_stock,
+        "total_aliases": len(aliases),
+        "form_breakdown": form_breakdown,
+    }
 
 
 def _get_frontpage_stats() -> dict:
     """Fetch live summary metrics and dosage-form breakdown from medifind_db."""
-    with db_cursor(dictionary=True) as cur:
-        cur.execute("SELECT COUNT(*) AS cnt FROM medicines")
-        total_medicines = cur.fetchone()["cnt"]
+    try:
+        with db_cursor(dictionary=True) as cur:
+            cur.execute("SELECT COUNT(*) AS cnt FROM medicines")
+            total_medicines = cur.fetchone()["cnt"]
 
-        cur.execute("SELECT COUNT(*) AS cnt FROM pharmacies")
-        total_pharmacies = cur.fetchone()["cnt"]
+            cur.execute("SELECT COUNT(*) AS cnt FROM pharmacies")
+            total_pharmacies = cur.fetchone()["cnt"]
 
-        cur.execute("SELECT COUNT(*) AS cnt FROM pharmacy_inventory WHERE is_available = 1")
-        in_stock_records = cur.fetchone()["cnt"]
+            cur.execute("SELECT COUNT(*) AS cnt FROM pharmacy_inventory WHERE is_available = 1")
+            in_stock_records = cur.fetchone()["cnt"]
 
-        cur.execute("SELECT COUNT(*) AS cnt FROM medicine_aliases")
-        total_aliases = cur.fetchone()["cnt"]
+            cur.execute("SELECT COUNT(*) AS cnt FROM medicine_aliases")
+            total_aliases = cur.fetchone()["cnt"]
 
-        cur.execute(
-            """
-            SELECT dosage_form, COUNT(*) AS cnt
-            FROM medicines
-            GROUP BY dosage_form
-            ORDER BY cnt DESC
-            """
-        )
-        form_breakdown = cur.fetchall()
+            cur.execute(
+                """
+                SELECT dosage_form, COUNT(*) AS cnt
+                FROM medicines
+                GROUP BY dosage_form
+                ORDER BY cnt DESC
+                """
+            )
+            form_breakdown = cur.fetchall()
 
-    return {
-        "total_medicines": total_medicines,
-        "total_pharmacies": total_pharmacies,
-        "in_stock_records": in_stock_records,
-        "total_aliases": total_aliases,
-        "form_breakdown": form_breakdown,
-    }
+        return {
+            "total_medicines": total_medicines,
+            "total_pharmacies": total_pharmacies,
+            "in_stock_records": in_stock_records,
+            "total_aliases": total_aliases,
+            "form_breakdown": form_breakdown,
+        }
+    except mysql.connector.Error:
+        return _get_stats_from_csv()
 
 
 @customer_bp.route("/")
