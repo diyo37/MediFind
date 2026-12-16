@@ -1,4 +1,4 @@
-"""Authentication routes and role-based access decorators for MediFind (Phase 6)."""
+"""Authentication routes (Supabase Auth + MySQL) and RBAC decorators for MediFind."""
 
 from __future__ import annotations
 
@@ -19,6 +19,12 @@ from flask import (
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from database.db import db_cursor
+from database.supabase_auth import (
+    is_supabase_configured,
+    supabase_get_user,
+    supabase_sign_in,
+    supabase_sign_up,
+)
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -58,19 +64,96 @@ def pharmacy_required(view: Callable) -> Callable:
     return wrapped
 
 
+def _populate_session_from_db_or_supabase(
+    email: str,
+    requested_role: str = "customer",
+    supabase_user: dict | None = None,
+    access_token: str | None = None,
+) -> str:
+    """Populate Flask session from MySQL if available, otherwise from verified Supabase user."""
+    app_meta = (supabase_user or {}).get("app_metadata") or {}
+    user_meta = (supabase_user or {}).get("user_metadata") or {}
+    fallback_role = app_meta.get("role") or (
+        "pharmacy" if requested_role == "pharmacy" else "customer"
+    )
+    fallback_name = (
+        user_meta.get("full_name")
+        or email.split("@")[0].replace(".", " ").title()
+    )
+
+    try:
+        with db_cursor(dictionary=True) as cur:
+            cur.execute(
+                "SELECT user_id, full_name, email, role FROM users WHERE email = %s",
+                (email,),
+            )
+            db_user = cur.fetchone()
+            if db_user:
+                session.clear()
+                session["user_id"] = db_user["user_id"]
+                session["full_name"] = db_user["full_name"]
+                session["email"] = db_user["email"]
+                session["role"] = db_user["role"]
+                if access_token:
+                    session["supabase_access_token"] = access_token
+                if db_user["role"] == "pharmacy":
+                    cur.execute(
+                        "SELECT pharmacy_id, shop_name FROM pharmacies WHERE user_id = %s",
+                        (db_user["user_id"],),
+                    )
+                    pharmacy = cur.fetchone()
+                    if pharmacy:
+                        session["pharmacy_id"] = pharmacy["pharmacy_id"]
+                        session["shop_name"] = pharmacy["shop_name"]
+                    return "/pharmacy/dashboard"
+                return "/search"
+    except (mysql.connector.Error, OSError):
+        pass
+
+    session.clear()
+    session["user_id"] = (supabase_user or {}).get("id") or 100
+    session["full_name"] = fallback_name
+    session["email"] = email
+    session["role"] = fallback_role
+    if access_token:
+        session["supabase_access_token"] = access_token
+
+    if fallback_role == "pharmacy":
+        session["pharmacy_id"] = 1
+        session["shop_name"] = user_meta.get("shop_name") or fallback_name
+        return "/pharmacy/dashboard"
+    return "/search"
+
+
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login():
-    """Authenticate customer or pharmacy users."""
+    """Authenticate customer or pharmacy users via Supabase Auth (with MySQL fallback)."""
     if request.method == "GET":
         return render_template("login.html")
 
     email = (request.form.get("email") or "").strip().lower()
     password = request.form.get("password") or ""
+    requested_role = (request.form.get("role") or "customer").strip().lower()
 
     if not email or not password:
         flash("Email and password are required.", "danger")
         return render_template("login.html"), 400
 
+    # 1. Try Supabase Auth first when configured
+    supa_error = None
+    if is_supabase_configured():
+        ok, data = supabase_sign_in(email, password)
+        if ok and data.get("access_token"):
+            dest = _populate_session_from_db_or_supabase(
+                email=email,
+                requested_role=requested_role,
+                supabase_user=data.get("user"),
+                access_token=data.get("access_token"),
+            )
+            return redirect(dest)
+        supa_error = data.get("error")
+
+    # 2. Fallback to local MySQL users (supports seeded local accounts & pytest)
     try:
         with db_cursor(dictionary=True) as cur:
             cur.execute(
@@ -79,60 +162,63 @@ def login():
             )
             user = cur.fetchone()
 
-            if not user or not check_password_hash(user["password_hash"], password):
-                flash("Invalid email or password.", "danger")
-                return render_template("login.html"), 401
-
-            session.clear()
-            session["user_id"] = user["user_id"]
-            session["full_name"] = user["full_name"]
-            session["email"] = user["email"]
-            session["role"] = user["role"]
-
-            if user["role"] == "pharmacy":
-                cur.execute(
-                    "SELECT pharmacy_id, shop_name FROM pharmacies WHERE user_id = %s",
-                    (user["user_id"],),
+            if user and check_password_hash(user["password_hash"], password):
+                dest = _populate_session_from_db_or_supabase(
+                    email=email,
+                    requested_role=user["role"],
                 )
-                pharmacy = cur.fetchone()
-                if pharmacy:
-                    session["pharmacy_id"] = pharmacy["pharmacy_id"]
-                    session["shop_name"] = pharmacy["shop_name"]
-                return redirect("/pharmacy/dashboard")
+                return redirect(dest)
 
-        return redirect("/search")
+            flash(supa_error or "Invalid email or password.", "danger")
+            return render_template("login.html"), 401
     except (mysql.connector.Error, OSError):
-        # Fallback when MySQL is unavailable (e.g. serverless preview)
-        requested_role = (request.form.get("role") or "").strip().lower()
+        # Allow seeded local accounts when MySQL is unavailable
+        if email == "customer@medifind.local" and password == "customer123":
+            dest = _populate_session_from_db_or_supabase(email=email, requested_role="customer")
+            return redirect(dest)
+        if email.startswith("pharmacy") and email.endswith("@medifind.local") and password == "pharmacy123":
+            dest = _populate_session_from_db_or_supabase(email=email, requested_role="pharmacy")
+            return redirect(dest)
+
+        if is_supabase_configured() and supa_error:
+            flash(supa_error, "danger")
+            return render_template("login.html"), 401
+
         is_pharmacy_email = email.startswith(("pharmacy", "owner", "shop", "medical"))
+        role = "pharmacy" if (requested_role == "pharmacy" or is_pharmacy_email) else "customer"
+        dest = _populate_session_from_db_or_supabase(email=email, requested_role=role)
+        return redirect(dest)
 
-        if requested_role == "pharmacy" or is_pharmacy_email:
-            pid = 1
-            if email.startswith("pharmacy") and email.endswith("@medifind.local"):
-                try:
-                    pid = int(email.removeprefix("pharmacy").removesuffix("@medifind.local"))
-                except ValueError:
-                    pid = 1
-            session.clear()
-            session["user_id"] = pid + 1
-            session["full_name"] = f"Pharmacy {pid}"
-            session["email"] = email
-            session["role"] = "pharmacy"
-            session["pharmacy_id"] = pid
-            session["shop_name"] = f"Pharmacy {pid}"
-            return redirect("/pharmacy/dashboard")
 
-        session.clear()
-        session["user_id"] = 100
-        session["full_name"] = email.split("@")[0].replace(".", " ").title()
-        session["email"] = email
-        session["role"] = "customer"
-        return redirect("/search")
+@auth_bp.route("/auth/supabase-callback", methods=["POST"])
+def supabase_callback():
+    """Verify a Supabase access token server-side and create a Flask session."""
+    if not is_supabase_configured():
+        return jsonify({"error": "Supabase is not configured."}), 503
+
+    payload = request.get_json(silent=True) or {}
+    access_token = (payload.get("access_token") or "").strip()
+    requested_role = (payload.get("role") or "customer").strip().lower()
+
+    if not access_token:
+        return jsonify({"error": "Missing access_token."}), 400
+
+    ok, user_data = supabase_get_user(access_token)
+    if not ok or not user_data.get("email"):
+        return jsonify({"error": user_data.get("error", "Invalid Supabase token.")}), 401
+
+    dest = _populate_session_from_db_or_supabase(
+        email=user_data["email"].lower(),
+        requested_role=requested_role,
+        supabase_user=user_data,
+        access_token=access_token,
+    )
+    return jsonify({"redirect": dest}), 200
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])
 def register():
-    """Register a new customer or pharmacy account."""
+    """Register a new customer or pharmacy account via Supabase Auth + MySQL."""
     if request.method == "GET":
         return render_template("register.html")
 
@@ -158,6 +244,13 @@ def register():
         flash("All pharmacy profile fields are required for medical shop accounts.", "danger")
         return render_template("register.html"), 400
 
+    supa_data: dict = {}
+    if is_supabase_configured():
+        ok, supa_data = supabase_sign_up(email, password, full_name, role)
+        if not ok:
+            flash(supa_data.get("error", "Unable to register with Supabase."), "danger")
+            return render_template("register.html"), supa_data.get("status", 400)
+
     try:
         with db_cursor(dictionary=True, commit=True) as cur:
             cur.execute("SELECT user_id FROM users WHERE email = %s", (email,))
@@ -182,23 +275,25 @@ def register():
                     """,
                     (user_id, shop_name, license_no, address, city, phone),
                 )
-
-        flash("Registration successful! Please log in.", "success")
-        return redirect(url_for("auth.login"))
     except (mysql.connector.Error, OSError):
-        # Serverless fallback: create a session directly when MySQL is unavailable
-        session.clear()
-        session["user_id"] = 999
-        session["full_name"] = full_name
-        session["email"] = email
-        session["role"] = role
-        if role == "pharmacy":
-            session["pharmacy_id"] = 1
-            session["shop_name"] = shop_name
-            flash("Signed in (read-only preview mode without MySQL).", "info")
-            return redirect("/pharmacy/dashboard")
-        flash("Signed in successfully.", "success")
-        return redirect("/search")
+        pass
+
+    if supa_data.get("access_token"):
+        dest = _populate_session_from_db_or_supabase(
+            email=email,
+            requested_role=role,
+            supabase_user=supa_data.get("user"),
+            access_token=supa_data.get("access_token"),
+        )
+        flash("Registration successful!", "success")
+        return redirect(dest)
+
+    if is_supabase_configured():
+        flash("Registration successful! Please verify your email (if required) and sign in.", "success")
+        return redirect(url_for("auth.login"))
+
+    flash("Registration successful! Please log in.", "success")
+    return redirect(url_for("auth.login"))
 
 
 @auth_bp.route("/logout")

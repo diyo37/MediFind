@@ -16,6 +16,10 @@ class Config:
     DB_USER = os.getenv("DB_USER", "root")
     DB_PASSWORD = os.getenv("DB_PASSWORD", "")
 
+    # Supabase Auth configuration
+    SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
+    SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY", "")
+
     # RapidFuzz matching thresholds
     FUZZY_SCORE_CUTOFF = 60
     MAX_CANDIDATE_RESULTS = 5
