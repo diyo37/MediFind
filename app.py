@@ -19,7 +19,12 @@ def create_app() -> Flask:
 
     @app.route("/health")
     def health():
-        return {"status": "ok"}, 200
+        from database.supabase_auth import is_supabase_configured
+
+        return {
+            "status": "ok",
+            "supabase_configured": is_supabase_configured(),
+        }, 200
 
     return app
 
