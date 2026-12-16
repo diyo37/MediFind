@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from functools import wraps
+import re
 from typing import Callable
 
 import mysql.connector
@@ -216,6 +217,19 @@ def supabase_callback():
     return jsonify({"redirect": dest}), 200
 
 
+def _validate_password_strength(password: str) -> str | None:
+    """Return an error message if password lacks length, letters, digits, or special chars."""
+    if len(password) < 8:
+        return "Password must be at least 8 characters long."
+    if not re.search(r"[A-Za-z]", password):
+        return "Password must include at least one alphabet (A-Z or a-z)."
+    if not re.search(r"\d", password):
+        return "Password must include at least one number (0-9)."
+    if not re.search(r"[^A-Za-z0-9]", password):
+        return "Password must include at least one special character (e.g., !@#$%^&*)."
+    return None
+
+
 @auth_bp.route("/register", methods=["GET", "POST"])
 def register():
     """Register a new customer or pharmacy account via Supabase Auth + MySQL."""
@@ -230,8 +244,13 @@ def register():
     if role not in ("customer", "pharmacy"):
         role = "customer"
 
-    if not full_name or not email or len(password) < 6:
-        flash("Full name, valid email, and password (min 6 chars) are required.", "danger")
+    if not full_name or not email:
+        flash("Full name and valid email are required.", "danger")
+        return render_template("register.html"), 400
+
+    pw_error = _validate_password_strength(password)
+    if pw_error:
+        flash(pw_error, "danger")
         return render_template("register.html"), 400
 
     shop_name = (request.form.get("shop_name") or "").strip()

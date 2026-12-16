@@ -42,6 +42,7 @@
             <div class="mb-4">
               <label for="password" class="form-label fw-medium">Password</label>
               <input type="password" class="form-control form-control-lg" id="password" name="password" required>
+              <div id="loginPasswordStrength"></div>
             </div>
             <div class="d-grid">
               <button type="submit" class="btn btn-lg text-white fw-semibold" style="background:#0f766e;">
@@ -59,4 +60,11 @@
     </div>
   </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/password_strength.js') }}"></script>
+<script>
+  initPasswordStrength('password', 'loginPasswordStrength');
+</script>
 {% endblock %}

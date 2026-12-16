@@ -24,8 +24,9 @@
             <input type="email" class="form-control" id="email" name="email" required>
           </div>
           <div class="mb-3">
-            <label for="password" class="form-label">Password (min 6 characters)</label>
-            <input type="password" class="form-control" id="password" name="password" minlength="6" required>
+            <label for="password" class="form-label">Password (8+ chars: letters, numbers &amp; special character)</label>
+            <input type="password" class="form-control" id="password" name="password" minlength="8" required>
+            <div id="registerPasswordStrength"></div>
           </div>
 
           <div id="pharmacyFields" class="d-none border-top pt-3 mt-3">
@@ -67,7 +68,10 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/password_strength.js') }}"></script>
 <script>
+  initPasswordStrength('password', 'registerPasswordStrength');
+
   const roleSelect = document.getElementById('role');
   const pharmacyFields = document.getElementById('pharmacyFields');
   const requiredIds = ['shop_name', 'license_no', 'phone', 'address', 'city'];

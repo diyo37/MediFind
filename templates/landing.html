@@ -438,6 +438,7 @@
             <div class="mb-3">
               <label for="modalPassword" class="form-label small fw-semibold">Password</label>
               <input type="password" class="form-control" id="modalPassword" name="password" placeholder="Enter password" required>
+              <div id="modalPasswordStrength"></div>
             </div>
             <div class="d-grid mb-3">
               <button type="submit" class="btn text-white fw-semibold" style="background:#0f766e;">Sign In</button>
@@ -454,7 +455,10 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/password_strength.js') }}"></script>
   <script>
+    initPasswordStrength('modalPassword', 'modalPasswordStrength');
+
     // Smooth count-up animation for hero KPI numbers
     document.querySelectorAll('.counter').forEach((el) => {
       const target = parseInt(el.dataset.target || '0', 10);
