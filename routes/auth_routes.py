@@ -264,11 +264,16 @@ def register():
         return render_template("register.html"), 400
 
     supa_data: dict = {}
+    supa_rate_limited = False
     if is_supabase_configured():
         ok, supa_data = supabase_sign_up(email, password, full_name, role)
         if not ok:
-            flash(supa_data.get("error", "Unable to register with Supabase."), "danger")
-            return render_template("register.html"), supa_data.get("status", 400)
+            err_msg = str(supa_data.get("error", ""))
+            if supa_data.get("status") == 429 or "rate limit" in err_msg.lower():
+                supa_rate_limited = True
+            else:
+                flash(err_msg or "Unable to register with Supabase.", "danger")
+                return render_template("register.html"), supa_data.get("status", 400)
 
     try:
         with db_cursor(dictionary=True, commit=True) as cur:
@@ -297,7 +302,7 @@ def register():
     except (mysql.connector.Error, OSError):
         pass
 
-    if supa_data.get("access_token"):
+    if supa_data.get("access_token") or supa_rate_limited:
         dest = _populate_session_from_db_or_supabase(
             email=email,
             requested_role=role,
